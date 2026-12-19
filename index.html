@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pine Hills School | AI Academic Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">PH</div>
+  <div><div class="school-name">Pine Hills School</div><div class="sub">AI Academic Management System</div></div>
+  <div class="status" id="apiStatus">کنکشن چیک ہو رہا ہے…</div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div><p class="eyebrow">ACADEMIC PLANNING • 2026</p><h1>کتاب سے ماہانہ نصاب تک</h1>
+    <p>چیپٹر کی تصاویر اپ لوڈ کریں، AI آپ کے منظور شدہ 40 منٹ کے تدریسی طریقے کے مطابق چار ہفتوں کا پلان بنائے گا۔</p></div>
+    <div class="hero-icon">✦</div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><span class="step">01</span><h2>پلان کی معلومات</h2></div><span class="hint">ضروری معلومات درج کریں</span></div>
+    <div class="form-grid">
+      <label>اسکول کا نام<input id="school" value="Pine Hills School"></label>
+      <label>مضمون<input id="subject" placeholder="مثلاً English / Urdu / Science"></label>
+      <label>جماعت A<input id="gradeA" placeholder="مثلاً 3rd"></label>
+      <label>جماعت B <small>(نہ ہو تو خالی چھوڑیں)</small><input id="gradeB" placeholder="مثلاً 4th"></label>
+      <label>مہینہ<input id="month" placeholder="مثلاً January 2027"></label>
+      <label>چیپٹر / یونٹ<input id="chapter" placeholder="خالی چھوڑیں تو AI تصویر سے شناخت کرے گا"></label>
+      <label>ہفتے کے تدریسی دن<select id="daysPerWeek"><option value="5">5 دن</option><option value="6">6 دن (چھٹے دن ٹیسٹ)</option></select></label>
+      <label class="wide">اضافی ہدایات<textarea id="notes" rows="2" placeholder="مثلاً چیپٹر کو چار ہفتوں میں مکمل کرنا ہے…"></textarea></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><span class="step">02</span><h2>کتاب کے صفحات اپ لوڈ کریں</h2></div><span class="hint">JPG, PNG, WEBP</span></div>
+    <label class="dropzone" for="pages">
+      <div class="upload-icon">＋</div><strong>تصاویر منتخب کریں یا یہاں کلک کریں</strong>
+      <span>ایک چیپٹر کے متعدد صفحات ایک ساتھ منتخب کیے جا سکتے ہیں۔ زیادہ سے زیادہ 12 تصاویر، ہر تصویر 8MB تک۔</span>
+      <input id="pages" type="file" accept="image/*" multiple hidden>
+    </label>
+    <div id="preview" class="preview"></div>
+  </section>
+
+  <div class="actions">
+    <button class="primary" id="generate">✦ نصاب اور ڈیلی پلان تیار کریں</button>
+    <span id="message" role="status">تصاویر واضح اور مکمل ہونی چاہئیں۔</span>
+  </div>
+
+  <section id="results" class="panel results hidden">
+    <div class="section-head"><div><span class="step">03</span><h2>تیار شدہ تدریسی پلان</h2></div>
+      <div class="result-actions"><button id="save">محفوظ کریں</button><button id="print">پرنٹ / PDF</button><button id="copy">JSON کاپی</button></div>
+    </div>
+    <div id="planView"></div>
+  </section>
+
+  <section class="note-panel">
+    <strong>اہم وضاحت</strong>
+    <p>تصاویر پڑھنے اور نصاب بنانے کے لیے AI سروس کنکشن درکار ہے۔ API Key صرف سرور کی .env فائل میں رکھی جائے گی، ویب پیج میں نہیں۔ تیار شدہ نصاب کو پرنٹ سے پہلے استاد ضرور چیک کرے، خاص طور پر دھندلی تصاویر، صفحہ نمبرز اور کتابی مشقوں کو۔</p>
+  </section>
+  <footer>Pine Hills School • Academic Planning Workspace</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
